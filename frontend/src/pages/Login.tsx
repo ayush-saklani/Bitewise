@@ -18,7 +18,7 @@ export default function Login() {
         <p className="text-xs text-[#82918f]">
           New to Fit Bite?{' '}
           <Link className="text-bite font-bold" to="/register">
-            Get started â†—
+            Get started ↗
           </Link>
         </p>
       </header>
@@ -77,7 +77,7 @@ export default function Login() {
               className="bg-bite rounded-lg px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#e85c37]"
               type="submit"
             >
-              Log in â†—
+              Log in ↗
             </button>
             {submitted && (
               <p
@@ -96,13 +96,13 @@ export default function Login() {
               className="hover:border-bite rounded-lg border border-[#dce9df] py-3 text-xs font-bold text-[#3d5551]"
               type="button"
             >
-              Gã€€Google
+              G　Google
             </button>
             <button
               className="hover:border-bite rounded-lg border border-[#dce9df] py-3 text-xs font-bold text-[#3d5551]"
               type="button"
             >
-              â—ã€€Apple
+              •　Apple
             </button>
           </div>
           <p className="mt-6 text-center text-xs text-[#869591]">
@@ -123,7 +123,7 @@ export default function Login() {
           </div>
           <div className="relative z-10">
             <span className="grid size-10 place-items-center rounded-xl bg-[#ed8455] text-xl">
-              âœ¦
+              ✦
             </span>
             <h2 className="my-5 text-4xl leading-none font-bold">
               Small choices.
@@ -131,7 +131,7 @@ export default function Login() {
               <em className="text-[#f8a176]">Stronger you.</em>
             </h2>
             <p className="max-w-xs text-sm leading-6 text-[#bdd0c7]">
-              Your meals, movement, and momentum â€” all in one calm place.
+              Your meals, movement, and momentum — all in one calm place.
             </p>
           </div>
           <div className="relative z-10 flex gap-9 border-t border-white/15 pt-5">
@@ -155,7 +155,7 @@ export default function Login() {
         </aside>
       </main>
       <footer className="mx-auto flex max-w-7xl justify-between px-6 pb-6 text-[10px] text-[#94a29f] md:px-12">
-        <span>Â© 2025 Fit Bite</span>
+        <span>© 2025 Fit Bite</span>
         <span>Small choices. Stronger you.</span>
       </footer>
     </div>

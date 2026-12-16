@@ -14,7 +14,7 @@ export default function Register() {
         <p className="text-xs text-[#82918f]">
           Already have an account?{' '}
           <Link className="text-bite font-bold" to="/login">
-            Log in â†’
+            Log in →
           </Link>
         </p>
       </header>
@@ -79,14 +79,14 @@ export default function Register() {
               className="bg-bite mt-6 rounded-lg px-5 py-3.5 text-sm font-bold text-white hover:bg-[#e85c37]"
               type="submit"
             >
-              Create my free account â†’
+              Create my free account →
             </button>
             {created && (
               <p
                 className="mt-3 rounded-lg bg-[#eaf5e8] px-3 py-2.5 text-xs text-[#47704c]"
                 role="status"
               >
-                Youâ€™re all set! Your account is ready to connect.
+                You’re all set! Your account is ready to connect.
               </p>
             )}
           </form>
@@ -109,7 +109,7 @@ export default function Register() {
           </div>
           <div>
             <span className="grid size-10 place-items-center rounded-xl bg-[#ed8455] text-xl">
-              âœ¦
+              ✦
             </span>
             <h2 className="my-5 text-4xl leading-none font-bold">
               Feel good
@@ -133,7 +133,7 @@ export default function Register() {
         </aside>
       </main>
       <footer className="mx-auto flex max-w-7xl justify-between px-6 pb-6 text-[10px] text-[#94a29f] md:px-12">
-        <span>Â© 2025 Fit Bite</span>
+        <span>© 2025 Fit Bite</span>
         <span>Small choices. Stronger you.</span>
       </footer>
     </div>

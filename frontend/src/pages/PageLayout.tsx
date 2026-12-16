@@ -13,7 +13,7 @@ export function PageHeader() {
       </Link>
       <nav className="hidden gap-8 text-xs font-semibold text-[#65737a] md:flex">
         <Link to="/dashboard">Dashboard</Link>
-        <Link to="/recipes">Recipes</Link>
+        <Link to="/recipes">Meal library</Link>
       </nav>
       <div className="flex items-center gap-5 text-xs font-semibold">
         <Link className="text-[#65737a]" to="/">
