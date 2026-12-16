@@ -1,77 +1,29 @@
-import { FormEvent, useState } from 'react';
+import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import '../../styles.css';
-
-function Icon({ children }: { children: string }) {
-  return <span className="icon" aria-hidden="true">{children}</span>;
-}
 
 export default function Login() {
   const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
-
-  return (
-    <div className="login-page">
-      <header className="header login-header">
-        <a className="logo" href="/" aria-label="Fit Bite home">
-          <span className="logo-mark">+</span> fit<span>bite</span>
-        </a>
-        <p>New to Fit Bite? <a href="/#get-started">Get started <Icon>↗</Icon></a></p>
-      </header>
-
-      <main className="login-main">
-        <section className="login-card" aria-labelledby="login-title">
-          <div className="login-intro">
-            <div className="pill"><span className="pulse" /> Welcome back</div>
-            <h1 id="login-title">Your best habits<br /><span>start here.</span></h1>
-            <p>Log in to pick up where you left off and keep your day moving in the right direction.</p>
-          </div>
-
-          <form className="login-form" onSubmit={handleSubmit}>
-            <label htmlFor="email">Email address</label>
-            <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
-
-            <div className="password-label">
-              <label htmlFor="password">Password</label>
-              <a href="/login#forgot-password">Forgot password?</a>
-            </div>
-            <input id="password" name="password" type="password" autoComplete="current-password" placeholder="Enter your password" required />
-
-            <label className="remember-me">
-              <input type="checkbox" name="remember" />
-              <span>Remember me</span>
-            </label>
-
-            <button className="button login-submit" type="submit">Log in <Icon>↗</Icon></button>
-            {submitted && <p className="form-message" role="status">Thanks! Your login details are ready to be connected.</p>}
-          </form>
-
-          <div className="login-divider"><span>or continue with</span></div>
-          <div className="social-login">
-            <button type="button">G <span>Google</span></button>
-            <button type="button"><span className="apple-mark">●</span> Apple</button>
-          </div>
-          <p className="login-signup">Don't have an account? <a href="/#get-started">Create one free</a></p>
-        </section>
-
-        <aside className="login-aside" aria-label="Fit Bite benefits">
-          <div className="aside-topline"><span>FIT BITE DAILY</span><span>01 / 03</span></div>
-          <div>
-            <span className="feature-icon orange-icon">✦</span>
-            <h2>Small choices.<br /><em>Stronger you.</em></h2>
-            <p>Your meals, movement, and momentum — all in one calm place.</p>
-          </div>
-          <div className="aside-stats">
-            <span><strong>10k+</strong><small>people building<br />better habits</small></span>
-            <span><strong>8 day</strong><small>longest streak<br />this week</small></span>
-          </div>
-        </aside>
-      </main>
-
-      <footer className="login-footer"><p>© 2025 Fit Bite</p><p>Small choices. Stronger you.</p></footer>
-    </div>
-  );
+  function handleSubmit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setSubmitted(true); }
+  return <div className="min-h-screen bg-mist">
+    <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12"><Link className="flex items-center gap-2 font-display text-xl font-bold" to="/"><span className="grid size-7 place-items-center rounded-lg bg-bite text-white">+</span>fit<span className="-ml-2 text-bite">bite</span></Link><p className="text-xs text-[#82918f]">New to Fit Bite? <Link className="font-bold text-bite" to="/register">Get started ↗</Link></p></header>
+    <main className="mx-auto grid max-w-7xl items-stretch gap-8 px-6 py-8 md:min-h-[calc(100vh-130px)] md:grid-cols-[1fr_.72fr] md:px-12 md:py-12">
+      <section className="max-w-xl rounded-2xl border border-[#e2ece3] bg-white p-7 shadow-[0_18px_45px_#7197781c] md:p-12" aria-labelledby="login-title">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#d8ebd5] px-3 py-2 text-[11px] font-bold text-[#47704c]"><i className="size-2 rounded-full bg-[#54ae5e]"/>Welcome back</div>
+        <h1 id="login-title" className="mb-5 text-5xl font-bold leading-[.95] md:text-7xl">Your best habits<br/><span className="text-bite">start here.</span></h1>
+        <p className="mb-8 max-w-sm text-sm leading-6 text-[#71817f]">Log in to pick up where you left off and keep your day moving in the right direction.</p>
+        <form className="flex flex-col" onSubmit={handleSubmit}>
+          <label className="mb-2 text-xs font-bold text-[#405652]" htmlFor="email">Email address</label><input className="mb-5 rounded-lg border border-[#dce9df] bg-[#fbfdfb] px-3.5 py-3 text-sm outline-none transition focus:border-[#78ae7e] focus:ring-4 focus:ring-[#dcefdc]" id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required/>
+          <div className="flex items-center justify-between"><label className="mb-2 text-xs font-bold text-[#405652]" htmlFor="password">Password</label><a className="mb-2 text-[11px] font-bold text-bite" href="#forgot-password">Forgot password?</a></div><input className="rounded-lg border border-[#dce9df] bg-[#fbfdfb] px-3.5 py-3 text-sm outline-none transition focus:border-[#78ae7e] focus:ring-4 focus:ring-[#dcefdc]" id="password" name="password" type="password" autoComplete="current-password" placeholder="Enter your password" required/>
+          <label className="my-5 flex cursor-pointer items-center gap-2 text-xs text-[#778683]"><input className="size-3.5 accent-bite" type="checkbox" name="remember"/>Remember me</label>
+          <button className="rounded-lg bg-bite px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#e85c37]" type="submit">Log in ↗</button>{submitted && <p className="mt-3 rounded-lg bg-[#eaf5e8] px-3 py-2.5 text-xs leading-5 text-[#47704c]" role="status">Thanks! Your login details are ready to be connected.</p>}
+        </form>
+        <div className="my-7 flex items-center gap-3 text-center text-[10px] text-[#9aa9a5] before:h-px before:flex-1 before:bg-[#e4ece5] after:h-px after:flex-1 after:bg-[#e4ece5]">or continue with</div>
+        <div className="grid grid-cols-2 gap-2.5"><button className="rounded-lg border border-[#dce9df] py-3 text-xs font-bold text-[#3d5551] hover:border-bite" type="button">G　Google</button><button className="rounded-lg border border-[#dce9df] py-3 text-xs font-bold text-[#3d5551] hover:border-bite" type="button">●　Apple</button></div>
+        <p className="mt-6 text-center text-xs text-[#869591]">Don't have an account? <Link className="font-bold text-bite" to="/register">Create one free</Link></p>
+      </section>
+      <aside className="relative flex min-h-96 flex-col justify-between overflow-hidden rounded-2xl bg-forest p-8 text-white md:min-h-[560px] md:p-9" aria-label="Fit Bite benefits"><div className="absolute -right-36 top-24 size-96 rounded-full border border-white/10"/><div className="relative z-10 flex justify-between text-[10px] font-bold tracking-widest text-[#a9c0b7]"><span>FIT BITE DAILY</span><span>01 / 03</span></div><div className="relative z-10"><span className="grid size-10 place-items-center rounded-xl bg-[#ed8455] text-xl">✦</span><h2 className="my-5 text-4xl font-bold leading-none">Small choices.<br/><em className="text-[#f8a176]">Stronger you.</em></h2><p className="max-w-xs text-sm leading-6 text-[#bdd0c7]">Your meals, movement, and momentum — all in one calm place.</p></div><div className="relative z-10 flex gap-9 border-t border-white/15 pt-5"><span><strong className="block font-display text-xl text-[#f8a176]">10k+</strong><small className="text-[10px] leading-4 text-[#a9c0b7]">people building<br/>better habits</small></span><span><strong className="block font-display text-xl text-[#f8a176]">8 day</strong><small className="text-[10px] leading-4 text-[#a9c0b7]">longest streak<br/>this week</small></span></div></aside>
+    </main>
+    <footer className="mx-auto flex max-w-7xl justify-between px-6 pb-6 text-[10px] text-[#94a29f] md:px-12"><span>© 2025 Fit Bite</span><span>Small choices. Stronger you.</span></footer>
+  </div>;
 }
