@@ -1,9 +1,11 @@
 ﻿import { useState } from 'react';
 import AppHeader from '../components/AppHeader';
+import GoogleAuthButton from '../components/GoogleAuthButton';
 import '../styles.css';
 
 export default function Register() {
   const [created, setCreated] = useState(false);
+  const [googleMessage, setGoogleMessage] = useState('');
   return (
     <div className="bg-mist min-h-screen">
       <AppHeader
@@ -23,6 +25,22 @@ export default function Register() {
           <p className="mb-8 max-w-sm text-sm leading-6 text-[#71817f]">
             Create your free account and start building habits that fit your real life.
           </p>
+          <GoogleAuthButton
+            label="Sign up with Google"
+            onClick={() =>
+              setGoogleMessage(
+                'Google sign-up is not connected yet. You can create an account with email and password below.',
+              )
+            }
+          />
+          {googleMessage && (
+            <p className="mt-3 text-center text-[11px] leading-5 text-[#71817f]" role="status">
+              {googleMessage}
+            </p>
+          )}
+          <div className="my-6 flex items-center gap-3 text-center text-[10px] font-semibold tracking-wide text-[#9aa9a5] before:h-px before:flex-1 before:bg-[#e4ece5] after:h-px after:flex-1 after:bg-[#e4ece5]">
+            OR SIGN UP WITH EMAIL
+          </div>
           <form
             className="flex flex-col"
             onSubmit={(e) => {

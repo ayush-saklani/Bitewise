@@ -1,10 +1,12 @@
 ﻿import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import AppHeader from '../components/AppHeader';
+import GoogleAuthButton from '../components/GoogleAuthButton';
 import '../styles.css';
 
 export default function Login() {
   const [submitted, setSubmitted] = useState(false);
+  const [googleMessage, setGoogleMessage] = useState('');
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
@@ -81,23 +83,22 @@ export default function Login() {
               </p>
             )}
           </form>
-          <div className="my-7 flex items-center gap-3 text-center text-[10px] text-[#9aa9a5] before:h-px before:flex-1 before:bg-[#e4ece5] after:h-px after:flex-1 after:bg-[#e4ece5]">
-            or continue with
+          <div className="my-6 flex items-center gap-3 text-center text-[10px] text-[#9aa9a5] before:h-px before:flex-1 before:bg-[#e4ece5] after:h-px after:flex-1 after:bg-[#e4ece5]">
+            OR CONTINUE WITH
           </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              className="hover:border-bite rounded-lg border border-[#dce9df] py-3 text-xs font-bold text-[#3d5551]"
-              type="button"
-            >
-              G　Google
-            </button>
-            <button
-              className="hover:border-bite rounded-lg border border-[#dce9df] py-3 text-xs font-bold text-[#3d5551]"
-              type="button"
-            >
-              •　Apple
-            </button>
-          </div>
+          <GoogleAuthButton
+            label="Continue with Google"
+            onClick={() =>
+              setGoogleMessage(
+                'Google sign-in is not connected yet. Use email and password for now.',
+              )
+            }
+          />
+          {googleMessage && (
+            <p className="mt-3 text-center text-[11px] text-[#71817f]" role="status">
+              {googleMessage}
+            </p>
+          )}
           <p className="mt-6 text-center text-xs text-[#869591]">
             Don't have an account?{' '}
             <Link className="text-bite font-bold" to="/register">
