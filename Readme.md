@@ -244,25 +244,13 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in the backend directory:
+Copy `backend/.env.example` to `backend/.env` and set the PostgreSQL connection string and a random `AUTH_SECRET` (at least 32 characters). The AI and food data keys are optional until those providers are integrated.
 
-```env
-NODE_ENV=development
-PORT=3000
-
-DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/bitewise"
-
-AUTH_SECRET="your_secure_secret"
-
-AI_PROVIDER_API_KEY="your_api_key"
-FOOD_DATA_API_KEY="your_api_key"
-```
-
-Configure the Prisma schema and run migrations:
+Generate the Prisma client and apply the checked-in database migration:
 
 ```bash
-npx prisma generate
-npx prisma migrate dev --name init
+npm run db:generate --workspace backend
+npm run db:migrate --workspace backend
 ```
 
 Start the backend using the development script configured in `package.json`:
@@ -303,6 +291,10 @@ Initial planned REST API endpoints:
 | POST | `/api/recipes` | Create recipe |
 | POST | `/api/ai/parse-meal` | Parse natural-language food input |
 | POST | `/api/ai/parse-label` | Extract nutrition-label information |
+
+The API also supports `POST /api/foods` for adding manually verified food records and `GET /api/recipes` for listing the signed-in user's saved recipes. Registration and login return a bearer token; send it as `Authorization: Bearer <token>` for food logging, recipes, and dashboard endpoints. Food-log items store nutrition snapshots so later food edits do not change historical totals. Date aggregation currently uses UTC; user timezone preferences are stored but not yet applied to dashboard boundaries.
+
+`/api/ai/parse-meal` and `/api/ai/parse-label` currently return reviewable drafts and do not call an AI provider. The provider keys are configuration placeholders; extraction needs provider integration before these endpoints can produce AI-derived data.
 
 ---
 

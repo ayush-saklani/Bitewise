@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String
+  displayName  String
+  timezone     String     @default("UTC")
+  calorieGoal  Int        @default(2000)
+  proteinGoal  Float      @default(100)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  foodLogs     FoodLog[]
+  recipes      Recipe[]
+}
+
+model Food {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String
+  brand       String?
+  barcode     String?   @unique
+  servingName String    @default("100 g")
+  servingGrams Float    @default(100)
+  calories    Float
+  protein     Float     @default(0)
+  carbs       Float     @default(0)
+  fat         Float     @default(0)
+  fiber       Float     @default(0)
+  sugar       Float     @default(0)
+  sodium      Float     @default(0)
+  source      String    @default("manual")
+  createdAt   DateTime  @default(now())
+  logItems    FoodLogItem[]
+
+  @@index([name])
+}
+
+model FoodLog {
+  id        String        @id @default(uuid()) @db.Uuid
+  userId    String        @db.Uuid
+  loggedAt  DateTime      @default(now())
+  mealType  String        @default("snack")
+  notes     String?
+  createdAt DateTime      @default(now())
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     FoodLogItem[]
+
+  @@index([userId, loggedAt])
+}
+
+model FoodLogItem {
+  id           String   @id @default(uuid()) @db.Uuid
+  foodLogId    String   @db.Uuid
+  foodId       String?  @db.Uuid
+  foodName     String
+  quantity     Float
+  servingName  String
+  calories     Float
+  protein      Float    @default(0)
+  carbs        Float    @default(0)
+  fat          Float    @default(0)
+  fiber        Float    @default(0)
+  sugar        Float    @default(0)
+  sodium       Float    @default(0)
+  log          FoodLog  @relation(fields: [foodLogId], references: [id], onDelete: Cascade)
+  food         Food?    @relation(fields: [foodId], references: [id], onDelete: SetNull)
+}
+
+model Recipe {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  name        String
+  description String?
+  servings    Float    @default(1)
+  calories    Float    @default(0)
+  protein     Float    @default(0)
+  carbs       Float    @default(0)
+  fat         Float    @default(0)
+  ingredients Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}

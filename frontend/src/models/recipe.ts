@@ -1,5 +1,5 @@
 export interface Recipe {
-  id: number;
+  id: string | number;
   name: string;
   calories: number;
   protein: number;

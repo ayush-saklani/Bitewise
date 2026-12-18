@@ -1,6 +1,8 @@
-import 'dotenv/config';
 import app from './app.js';
-const port = Number(process.env.PORT ?? 3000);
-app.listen(port, () => {
-    console.log(`Fit Bite API listening on http://localhost:${port}`);
-});
+import { env } from './config/env.js';
+import { prisma } from './config/database.js';
+await prisma.$connect();
+const server = app.listen(env.port, () => console.log(`Fit Bite API listening on http://localhost:${env.port}`));
+for (const signal of ['SIGINT', 'SIGTERM']) {
+    process.on(signal, () => server.close(async () => { await prisma.$disconnect(); process.exit(0); }));
+}
