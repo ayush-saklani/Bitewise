@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import logo from '../../assets/images/logo-full.png';
 export { default as PageHeader } from '../components/AppHeader';
 
 export const linkButton =
@@ -9,11 +10,11 @@ export function PageFooter() {
   return (
     <footer className="mx-auto flex max-w-7xl flex-col justify-between gap-4 border-t border-[#dfe9e1] px-6 py-7 text-xs text-[#8d9c9d] sm:flex-row sm:items-center md:px-12">
       <Link
-        className="font-display flex items-center gap-2 text-lg font-bold text-[#17252c]"
+        className="flex items-center"
         to="/"
+        aria-label="Fit Bite home"
       >
-        <span className="bg-bite grid size-6 place-items-center rounded-md text-white">+</span>fit
-        <span className="text-bite -ml-2">bite</span>
+        <img className="h-8 w-28 object-contain" src={logo} alt="Fit Bite" />
       </Link>
       <p>Small choices. Stronger you.</p>
       <span>© 2025 Fit Bite</span>

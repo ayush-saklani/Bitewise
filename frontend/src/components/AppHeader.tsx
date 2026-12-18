@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SideMenu from './SideMenu';
+import logo from '../../assets/images/logo-full.png';
 
 interface AppHeaderProps {
   variant?: 'app' | 'marketing' | 'auth';
@@ -18,12 +19,7 @@ export default function AppHeader({ variant = 'app', authPrompt }: AppHeaderProp
     <header className="sticky top-0 z-30 border-b border-[#e5ebe3]/80 bg-[#f7f9f3]/90 backdrop-blur-xl">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:px-12">
         <Link className="group flex items-center gap-2.5" to="/" aria-label="Fit Bite home">
-          <span className="bg-bite font-display grid size-9 place-items-center rounded-xl text-xl font-bold text-white shadow-[0_5px_12px_#fa744c40] transition group-hover:rotate-6">
-            +
-          </span>
-          <span className="font-display text-xl font-bold tracking-[-.07em] text-[#243f3a]">
-            fit<span className="text-bite">bite</span>
-          </span>
+          <img className="h-10 w-36 object-contain transition group-hover:scale-[1.03]" src={logo} alt="Fit Bite" />
         </Link>
 
         <div className="flex items-center gap-3 sm:gap-4">

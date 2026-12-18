@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { getRecipes } from '../controllers/recipeController';
 import type { Recipe } from '../models/recipe';
 import AppHeader from '../components/AppHeader';
+import logo from '../../assets/images/logo-full.png';
 import '../styles.css';
 
 const button =
@@ -74,7 +75,7 @@ export default function Home() {
           </div>
           <div className="md:rotate-1.5 relative mx-auto w-full max-w-xl rounded-2xl border border-[#deebe0] bg-white p-5 shadow-[0_25px_50px_#71977826]">
             <div className="flex items-center justify-between text-[10px] text-[#8a9a99]">
-              <strong className="font-display text-sm text-[#19332d]">✦ fitbite</strong>
+              <img className="h-6 w-20 object-contain object-left" src={logo} alt="Fit Bite" />
               <span>Tuesday, May 21　▣</span>
               <span className="grid size-7 place-items-center rounded-full bg-[#dcecdf] text-[#4f775a]">
                 AS
@@ -331,11 +332,11 @@ export default function Home() {
       </main>
       <footer className="mx-auto flex max-w-7xl flex-col justify-between gap-4 border-t border-[#dfe9e1] px-6 py-7 text-xs text-[#8d9c9d] sm:flex-row sm:items-center md:px-12">
         <Link
-          className="font-display flex items-center gap-2 text-lg font-bold text-[#17252c]"
+          className="flex items-center"
           to="/"
+          aria-label="Fit Bite home"
         >
-          <span className="bg-bite grid size-6 place-items-center rounded-md text-white">+</span>fit
-          <span className="text-bite -ml-2">bite</span>
+          <img className="h-8 w-28 object-contain" src={logo} alt="Fit Bite" />
         </Link>
         <p>Small choices. Stronger you.</p>
         <span>© 2025 Fit Bite</span>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import AppHeader from '../components/AppHeader';
 import GoogleAuthButton from '../components/GoogleAuthButton';
 import '../styles.css';
+import logo from '../../assets/images/logo-full.png';
 
 export default function Login() {
   const [submitted, setSubmitted] = useState(false);
@@ -112,7 +113,7 @@ export default function Login() {
         >
           <div className="absolute top-24 -right-36 size-96 rounded-full border border-white/10" />
           <div className="relative z-10 flex justify-between text-[10px] font-bold tracking-widest text-[#a9c0b7]">
-            <span>FIT BITE DAILY</span>
+            <img className="h-8 w-24 object-contain object-left" src={logo} alt="Fit Bite" />
             <span>01 / 03</span>
           </div>
           <div className="relative z-10">
