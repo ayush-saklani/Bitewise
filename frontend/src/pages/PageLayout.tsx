@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SideMenu from '../components/SideMenu';
 
 export const linkButton =
   'inline-flex items-center rounded-lg bg-bite px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#e85c37]';
@@ -22,6 +23,7 @@ export function PageHeader() {
         <Link className={linkButton} to="/dashboard">
           My day
         </Link>
+        <SideMenu />
       </div>
     </header>
   );

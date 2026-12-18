@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { getRecipes } from '../controllers/recipeController';
 import type { Recipe } from '../models/recipe';
+import SideMenu from '../components/SideMenu';
 import '../styles.css';
 
 const button =
@@ -47,6 +48,7 @@ export default function Home() {
           <Link className={`${button} px-4 py-2.5`} to="/register">
             Get started ↗
           </Link>
+          <SideMenu />
         </div>
       </header>
       <main>

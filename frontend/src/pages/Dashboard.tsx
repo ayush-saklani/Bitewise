@@ -49,17 +49,17 @@ export default function Dashboard() {
   const calorieProgress = Math.min((calories / calorieGoal) * 100, 100);
   const todaysMeals = snack
     ? [
-      ...meals,
-      {
-        icon: '✦',
-        type: 'SNACK',
-        time: 'JUST NOW',
-        name: 'Apple & almond butter',
-        protein: '6g protein',
-        kcal: 180,
-        color: 'bg-[#f1e9f6] text-[#957cb2]',
-      },
-    ]
+        ...meals,
+        {
+          icon: '✦',
+          type: 'SNACK',
+          time: 'JUST NOW',
+          name: 'Apple & almond butter',
+          protein: '6g protein',
+          kcal: 180,
+          color: 'bg-[#f1e9f6] text-[#957cb2]',
+        },
+      ]
     : meals;
 
   return (
