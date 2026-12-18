@@ -1,33 +1,9 @@
 import { Link } from 'react-router-dom';
-import SideMenu from '../components/SideMenu';
+export { default as PageHeader } from '../components/AppHeader';
 
 export const linkButton =
   'inline-flex items-center rounded-lg bg-bite px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#e85c37]';
 export const eyebrow = 'text-[10px] font-bold uppercase tracking-[.16em] text-[#6e8981]';
-
-export function PageHeader() {
-  return (
-    <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12">
-      <Link className="font-display flex items-center gap-2 text-xl font-bold" to="/">
-        <span className="bg-bite grid size-7 place-items-center rounded-lg text-white">+</span>fit
-        <span className="text-bite -ml-2">bite</span>
-      </Link>
-      <nav className="hidden gap-8 text-xs font-semibold text-[#65737a] md:flex">
-        <Link to="/dashboard">Dashboard</Link>
-        <Link to="/recipes">Meal library</Link>
-      </nav>
-      <div className="flex items-center gap-5 text-xs font-semibold">
-        <Link className="text-[#65737a]" to="/">
-          Home
-        </Link>
-        <Link className={linkButton} to="/dashboard">
-          My day
-        </Link>
-        <SideMenu />
-      </div>
-    </header>
-  );
-}
 
 export function PageFooter() {
   return (

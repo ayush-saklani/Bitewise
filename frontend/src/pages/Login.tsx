@@ -1,5 +1,6 @@
 ﻿import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import AppHeader from '../components/AppHeader';
 import '../styles.css';
 
 export default function Login() {
@@ -10,18 +11,10 @@ export default function Login() {
   }
   return (
     <div className="bg-mist min-h-screen">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12">
-        <Link className="font-display flex items-center gap-2 text-xl font-bold" to="/">
-          <span className="bg-bite grid size-7 place-items-center rounded-lg text-white">+</span>fit
-          <span className="text-bite -ml-2">bite</span>
-        </Link>
-        <p className="text-xs text-[#82918f]">
-          New to Fit Bite?{' '}
-          <Link className="text-bite font-bold" to="/register">
-            Get started ↗
-          </Link>
-        </p>
-      </header>
+      <AppHeader
+        variant="auth"
+        authPrompt={{ text: 'New to Fit Bite?', linkText: 'Get started', to: '/register' }}
+      />
       <main className="mx-auto grid max-w-7xl items-stretch gap-8 px-6 py-8 md:min-h-[calc(100vh-130px)] md:grid-cols-[1fr_.72fr] md:px-12 md:py-12">
         <section
           className="max-w-xl rounded-2xl border border-[#e2ece3] bg-white p-7 shadow-[0_18px_45px_#7197781c] md:p-12"

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { getRecipes } from '../controllers/recipeController';
 import type { Recipe } from '../models/recipe';
-import SideMenu from '../components/SideMenu';
+import AppHeader from '../components/AppHeader';
 import '../styles.css';
 
 const button =
@@ -28,29 +28,7 @@ export default function Home() {
   ).slice(0, 3);
   return (
     <div className="overflow-hidden">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12">
-        <Link
-          className="font-display flex items-center gap-2 text-xl font-bold tracking-tight"
-          to="/"
-        >
-          <span className="bg-bite grid size-7 place-items-center rounded-lg text-white">+</span>fit
-          <span className="text-bite -ml-2">bite</span>
-        </Link>
-        <nav className="hidden items-center gap-8 text-xs font-semibold text-[#65737a] md:flex">
-          <a href="#features">Features</a>
-          <a href="#how">How it works</a>
-          <Link to="/recipes">Meal library</Link>
-        </nav>
-        <div className="flex items-center gap-5 text-xs font-semibold">
-          <Link className="hidden text-[#65737a] sm:block" to="/login">
-            Log in
-          </Link>
-          <Link className={`${button} px-4 py-2.5`} to="/register">
-            Get started ↗
-          </Link>
-          <SideMenu />
-        </div>
-      </header>
+      <AppHeader variant="marketing" />
       <main>
         <section className="grid items-center gap-14 bg-[#eaf5e8] px-6 py-16 md:min-h-[640px] md:grid-cols-[.85fr_1.15fr] md:px-12 md:py-24">
           <div className="mx-auto w-full max-w-xl">
